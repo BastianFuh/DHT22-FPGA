@@ -9,9 +9,9 @@
 
 module iobuffer (
     inout  wire io, // Bidirectional pad
-    (* mark_debug = "true" *) output wire o,  // Sampled value from pad
-    (* mark_debug = "true" *) input  wire i,  // Value to drive onto pad
-    (* mark_debug = "true" *) input  wire oe   // Tristate enable: 1 = drive mode, 0 = high-Z (read mode)
+    output wire o,  // Sampled value from pad
+    input  wire i,  // Value to drive onto pad
+    input  wire oe   // Tristate enable: 1 = drive mode, 0 = high-Z (read mode)
 );
 
     // Drive the pad
