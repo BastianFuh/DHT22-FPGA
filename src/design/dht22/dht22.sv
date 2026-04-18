@@ -42,15 +42,14 @@ module dht22 (
     input  logic        S_AXI_RREADY
 );
 
-  logic pos_edge, neg_edge, any_edge;
+  logic pos_edge, neg_edge;
 
   edge_detection u_edge_detection (
       .dht22_signal(dht22_signal),
       .clk(clk),
       .arstn(arstn),
       .pos_edge(pos_edge),
-      .neg_edge(neg_edge),
-      .any_edge(any_edge)
+      .neg_edge(neg_edge)
   );
 
   logic rst_cnt, en_cnt;
@@ -59,7 +58,7 @@ module dht22 (
   edge_count u_edge_count (
       .clk(clk),
       .arstn(arstn),
-      .rst_cnt(rst_cnt || any_edge),
+      .rst_cnt(rst_cnt || pos_edge || neg_edge),
       .en_cnt(en_cnt),
       .current_count(current_count),
       .previous_count(previous_count)

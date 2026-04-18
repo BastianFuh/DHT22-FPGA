@@ -5,8 +5,7 @@ module edge_detection (
     input  logic clk,
     input  logic arstn,
     output logic pos_edge,
-    output logic neg_edge,
-    output logic any_edge
+    output logic neg_edge
 );
 
  logic synced_signal;
@@ -25,7 +24,6 @@ module edge_detection (
 
   assign pos_edge = synced_signal & ~prev_signal;  // Rising edge
   assign neg_edge = ~synced_signal & prev_signal;  // Falling edge
-  assign any_edge = synced_signal ^ prev_signal;   // Any edge
 
 endmodule
 
